@@ -218,3 +218,41 @@
     user-select: none;
   }
 }
+
+/* Tech stack showcase: glowing glass cards that float around a laptop. */
+@layer components {
+  .neon-card {
+    border: 1.5px solid var(--glow);
+    background: linear-gradient(160deg, color-mix(in srgb, var(--glow) 22%, transparent), rgb(7 2 31 / 0.7));
+    box-shadow:
+      0 0 28px -4px var(--glow),
+      inset 0 0 24px -10px var(--glow);
+    backdrop-filter: blur(10px);
+    animation: float 6s ease-in-out infinite alternate;
+  }
+  .neon {
+    color: #bfe9ff;
+    text-shadow:
+      0 0 8px #4cc3ff,
+      0 0 28px #4cc3ff;
+  }
+  .light-ring {
+    fill: none;
+    stroke-width: 2;
+    vector-effect: non-scaling-stroke;
+    stroke-dasharray: 260 140;
+    opacity: 0.55;
+    filter: drop-shadow(0 0 6px currentColor);
+    animation: flow 9s linear infinite;
+  }
+}
+@keyframes float {
+  to {
+    translate: 0 -10px;
+  }
+}
+@keyframes flow {
+  to {
+    stroke-dashoffset: -800;
+  }
+}

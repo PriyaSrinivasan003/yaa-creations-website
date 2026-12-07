@@ -2,10 +2,11 @@ import { Caveat, Marcellus } from "next/font/google";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Bot, BrainCircuit, ChartLine, Eye, FolderCheck, Globe, Layers, MessagesSquare, Smile, Workflow } from "lucide-react";
+import { TechShowcase } from "@/components/tech-showcase";
 import { Button, CtaBand, SectionHead } from "@/components/ui";
 import { WorkflowDemo } from "@/components/workflow-demo";
 import { formatDate, posts } from "@/lib/posts";
-import { industries, process, products, stack } from "@/lib/site";
+import { industries, process, products } from "@/lib/site";
 
 const serif = Marcellus({ variable: "--font-marcellus", subsets: ["latin"], weight: "400" });
 const script = Caveat({ variable: "--font-script", subsets: ["latin"] });
@@ -32,8 +33,6 @@ const capabilities = [
   { Icon: BrainCircuit, title: "Custom models", text: "Machine learning and LLM solutions shaped to your data." },
   { Icon: Workflow, title: "Integration & deployment", text: "AI that runs inside your existing stack, monitored in production." },
 ];
-
-const technologies = stack.flatMap((g) => g.items);
 
 export default function Home() {
   return (
@@ -122,12 +121,7 @@ export default function Home() {
             <WorkflowDemo />
           </div>
         </div>
-        <h2 className="shell mt-24 text-center !font-sans text-sm font-bold tracking-widest uppercase">Technologies we build with</h2>
-        <ul className="shell mt-6 flex flex-wrap justify-center gap-3">
-          {technologies.map((t) => (
-            <li key={t} className="card rounded-xl px-6 py-3 text-sm font-semibold">{t}</li>
-          ))}
-        </ul>
+        <TechShowcase />
       </section>
 
       <section id="products" className="on-dark slant-top bg-ink pt-36 pb-24 text-white">

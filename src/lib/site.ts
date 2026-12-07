@@ -201,14 +201,6 @@ export const industries = [
   { name: "Real Estate", uses: "Property listings and virtual tours" },
 ];
 
-export const stack = [
-  { group: "Frameworks", items: ["React", "Angular", ".NET", "Node.js"] },
-  { group: "Cloud", items: ["AWS", "Azure", "Google Cloud"] },
-  { group: "Mobile", items: ["React Native", "Flutter"] },
-  { group: "Data", items: ["MySQL", "MongoDB", "PostgreSQL"] },
-  { group: "Languages", items: ["Java", "Python", "PHP", "JavaScript", "C#"] },
-];
-
 export const process = [
   { title: "Discover", text: "We learn your goals, users and workflows before proposing technology." },
   { title: "Design", text: "Prototypes you can click, so decisions happen before code is written." },
